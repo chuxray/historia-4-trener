@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Wehikuł Czasu - misja historia</title>
+<style>
+:root{--bg1:#1b1446;--bg2:#3a1c71;--card:#ffffff;--ink:#1d1b2e;--acc:#ff9f1c;--ok:#2ec27e;--bad:#ff4d6d;--blue:#4cc9f0;--mut:#6b6880}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{font-family:"Trebuchet MS",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#fff;background:radial-gradient(circle at 20% 10%,#5b2a9e 0,transparent 40%),radial-gradient(circle at 90% 80%,#0f5c8a 0,transparent 45%),linear-gradient(160deg,var(--bg1),var(--bg2));background-attachment:fixed;font-size:19px;line-height:1.4;overflow-x:hidden}
+.stars-bg{position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(2px 2px at 20px 30px,#fff8,transparent),radial-gradient(2px 2px at 140px 90px,#fff6,transparent),radial-gradient(1px 1px at 250px 160px,#fff9,transparent),radial-gradient(2px 2px at 330px 40px,#fff5,transparent);background-size:360px 220px;opacity:.7}
+.wrap{position:relative;max-width:560px;margin:0 auto;padding:12px 14px 40px;min-height:100%}
+.top{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.top .who{display:flex;align-items:center;gap:8px;font-weight:800;flex:1;min-width:0}
+.top .who span.av{font-size:30px}
+.pill{background:#ffffff22;border-radius:999px;padding:6px 12px;font-weight:800;white-space:nowrap}
+.ibtn{background:#ffffff22;border:0;color:#fff;border-radius:12px;font-size:20px;padding:6px 10px;cursor:pointer}
+h1{font-size:30px;margin:6px 0 4px;text-align:center;text-shadow:0 3px 0 #0005}
+.sub{text-align:center;opacity:.85;margin:0 0 16px}
+.screen{display:none;animation:pop .35s ease}
+.screen.on{display:block}
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+.card{background:var(--card);color:var(--ink);border-radius:22px;padding:18px;box-shadow:0 10px 0 #0003,0 20px 40px #0004;margin-bottom:14px}
+.big-btn{display:block;width:100%;border:0;border-radius:18px;padding:16px;font-size:22px;font-weight:900;cursor:pointer;background:linear-gradient(180deg,#ffbf47,#ff8c00);color:#3a1d00;box-shadow:0 6px 0 #b35f00;margin-top:12px;font-family:inherit}
+.big-btn:active{transform:translateY(4px);box-shadow:0 2px 0 #b35f00}
+.big-btn.green{background:linear-gradient(180deg,#4ade80,#16a34a);color:#fff;box-shadow:0 6px 0 #0e6b31}
+.big-btn.ghost{background:#ffffff22;color:#fff;box-shadow:none}
+.avatars{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
+.avatars button{font-size:40px;border:3px solid #e8e4f5;border-radius:18px;background:#f6f3ff;padding:8px;cursor:pointer}
+.avatars button.sel{border-color:var(--acc);background:#fff4e0;transform:scale(1.06)}
+input.name{width:100%;font-size:22px;padding:12px 14px;border-radius:14px;border:3px solid #e8e4f5;font-family:inherit}
+/* świat */
+.rank{background:#ffffff18;border-radius:18px;padding:12px 14px;margin-bottom:14px}
+.rank b{color:#ffd166}
+.xpbar{height:14px;background:#ffffff25;border-radius:9px;overflow:hidden;margin-top:6px}
+.xpbar i{display:block;height:100%;background:linear-gradient(90deg,#ffd166,#ff9f1c);width:0;transition:width .6s}
+.levels{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lvl{position:relative;border:0;border-radius:22px;padding:14px 10px 12px;color:#fff;cursor:pointer;text-align:center;font-family:inherit;box-shadow:0 6px 0 #0004;min-height:150px}
+.lvl .ic{font-size:44px;display:block;filter:drop-shadow(0 3px 0 #0003)}
+.lvl .nm{font-weight:900;font-size:18px;display:block;margin-top:4px}
+.lvl .ds{font-size:14px;opacity:.9;display:block}
+.lvl .st{font-size:18px;margin-top:6px;display:block;letter-spacing:2px}
+.lvl.locked{filter:grayscale(1) brightness(.6);cursor:not-allowed}
+.lvl.locked::after{content:"🔒";position:absolute;top:8px;right:10px;font-size:22px}
+.lvl.boss{grid-column:1 / -1;min-height:120px;background:linear-gradient(135deg,#ff4d6d,#7b2cbf)!important;animation:glow 2s infinite}
+@keyframes glow{50%{box-shadow:0 6px 0 #0004,0 0 30px #ff4d6d}}
+/* intro */
+.intro-emoji{font-size:80px;text-align:center;line-height:1.1;animation:bob 2s infinite ease-in-out}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.intro-title{font-size:24px;font-weight:900;text-align:center;margin:6px 0 10px}
+.intro-text{font-size:20px}
+.intro-text b{color:#d9480f}
+.rule{background:#fff4d6;border:3px dashed #ffb703;border-radius:16px;padding:12px;margin:10px 0;font-size:20px}
+.dots{display:flex;justify-content:center;gap:6px;margin-top:10px}
+.dots i{width:10px;height:10px;border-radius:50%;background:#ddd}
+.dots i.on{background:var(--acc)}
+/* gra */
+.hud{display:flex;gap:8px;align-items:center;margin-bottom:10px}
+.prog{flex:1;height:16px;background:#ffffff25;border-radius:10px;overflow:hidden}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,#4ade80,#22c55e);width:0;transition:width .4s}
+.combo{font-weight:900;color:#ffd166;min-width:60px;text-align:right}
+.q-story{font-size:15px;color:var(--mut);font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+.q-text{font-size:23px;font-weight:900;margin:6px 0 4px}
+.q-big{font-size:40px;font-weight:900;text-align:center;margin:10px 0;color:#7b2cbf}
+.opts{display:grid;gap:10px;margin-top:12px}
+.opt{border:3px solid #e8e4f5;background:#f8f6ff;border-radius:16px;padding:14px;font-size:20px;font-weight:800;cursor:pointer;text-align:left;font-family:inherit;color:var(--ink);transition:transform .1s}
+.opt:active{transform:scale(.97)}
+.opt.good{background:#d3f9e0;border-color:var(--ok)}
+.opt.wrong{background:#ffe0e6;border-color:var(--bad)}
+.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.fb{display:none;margin-top:12px;border-radius:16px;padding:12px 14px;font-size:19px}
+.fb.ok{display:block;background:#d3f9e0;color:#0b5d2c}
+.fb.no{display:block;background:#ffe9c7;color:#6b3a00}
+.fb b{font-size:21px}
+/* sort */
+.item-card{font-size:26px;font-weight:900;text-align:center;background:#f3efff;border-radius:18px;padding:16px;margin:10px 0}
+.item-card .e{font-size:64px;display:block}
+.bins{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bin{border:0;border-radius:16px;padding:14px 8px;font-size:17px;font-weight:900;cursor:pointer;color:#fff;font-family:inherit;box-shadow:0 5px 0 #0003}
+.bin .e{display:block;font-size:30px}
+/* order */
+.slots{display:flex;flex-direction:column;gap:8px;margin:10px 0;min-height:40px}
+.slot{border:3px dashed #cfc7ee;border-radius:14px;padding:10px;min-height:50px;font-weight:800;display:flex;align-items:center;gap:8px;color:#9a93b8}
+.slot.filled{border-style:solid;border-color:#7b2cbf;color:var(--ink);background:#f3efff;cursor:pointer}
+.slot .n{background:#7b2cbf;color:#fff;border-radius:50%;width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;font-size:15px;flex:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:0;background:#ffd166;color:#3a2a00;font-weight:900;border-radius:14px;padding:10px 12px;font-size:17px;cursor:pointer;font-family:inherit;box-shadow:0 4px 0 #c99a2e}
+.chip.used{visibility:hidden}
+/* roman */
+.screenbox{font-size:44px;font-weight:900;text-align:center;letter-spacing:6px;background:#1d1b2e;color:#7CFC9A;border-radius:16px;padding:12px;min-height:76px;font-family:Georgia,serif}
+.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.key{border:0;border-radius:14px;padding:14px 0;font-size:28px;font-weight:900;font-family:Georgia,serif;cursor:pointer;background:#ece6ff;box-shadow:0 4px 0 #b9acec;color:#3b2a7a}
+.key.del{background:#ffe0e6;box-shadow:0 4px 0 #f0a3b3;color:#a1132f;font-family:inherit;font-size:22px}
+.legend-r{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px;font-size:15px;color:var(--mut);font-weight:700}
+.legend-r span{background:#f3efff;border-radius:8px;padding:2px 8px}
+/* flaga / godło */
+.flag{width:220px;height:140px;margin:10px auto;border-radius:10px;overflow:hidden;border:3px solid #ccc;display:flex;flex-direction:column;cursor:pointer}
+.flag div{flex:1;display:flex;align-items:center;justify-content:center;color:#999;font-weight:800;font-size:14px;border-bottom:1px dashed #ccc}
+.shields{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.shield{border:3px solid #e8e4f5;background:#f8f6ff;border-radius:16px;padding:10px;cursor:pointer}
+.shield .s{width:90px;height:105px;margin:0 auto;border-radius:10px 10px 50% 50% / 10px 10px 45% 45%;position:relative;display:flex;align-items:center;justify-content:center}
+.shield .eagle{font-size:52px;line-height:1}
+.shield .crown{position:absolute;top:4px;font-size:22px}
+.white{filter:brightness(0) invert(1)}
+.black{filter:brightness(0)}
+/* kompas */
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:10px auto;max-width:300px;background:#cfe8c8;padding:6px;border-radius:14px}
+.cell{aspect-ratio:1;border-radius:8px;background:#e8f5e2;display:flex;align-items:center;justify-content:center;font-size:26px}
+.pad{display:grid;grid-template-columns:repeat(3,64px);grid-template-rows:repeat(3,56px);gap:6px;justify-content:center;margin-top:8px}
+.pad button{border:0;border-radius:14px;font-size:24px;font-weight:900;cursor:pointer;background:#4cc9f0;color:#06324a;box-shadow:0 4px 0 #1f8fb3;font-family:inherit}
+.pad .c{background:none;box-shadow:none;font-size:30px}
+/* boss */
+.boss-box{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.boss-face{font-size:54px;animation:bob 1.4s infinite}
+.boss-face.hit{animation:shake .4s}
+.hp{flex:1}
+.hp .bar{height:18px;background:#ffffff25;border-radius:10px;overflow:hidden}
+.hp .bar i{display:block;height:100%;background:linear-gradient(90deg,#ff4d6d,#c9184a);width:100%;transition:width .4s}
+.hearts{font-size:22px}
+/* koniec */
+.result-stars{font-size:64px;text-align:center;letter-spacing:6px}
+.result-stars span{display:inline-block;animation:starpop .5s backwards}
+@keyframes starpop{from{transform:scale(0) rotate(-90deg)}}
+.cert{background:linear-gradient(135deg,#fff8e1,#ffe8b0);color:#4a2c00;border:6px double #c9962c;border-radius:20px;padding:22px;text-align:center}
+.cert h2{margin:0;font-size:28px}
+.confetti{position:fixed;top:-10px;width:10px;height:14px;z-index:99;pointer-events:none;animation:fall 1.6s linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+.floatxp{position:fixed;font-weight:900;font-size:26px;color:#ffd166;z-index:98;pointer-events:none;animation:up 1s ease-out forwards;text-shadow:0 2px 0 #0006}
+@keyframes up{to{transform:translateY(-80px);opacity:0}}
+.small{font-size:14px;opacity:.8}
+.center{text-align:center}
+</style>
+</head>
+<body>
+<div class="stars-bg"></div>
+<div class="wrap">
+
+<div class="top" id="topbar" style="display:none">
+  <div class="who"><span class="av" id="tAv"></span><span id="tName"></span></div>
+  <span class="pill" id="tXp">⭐ 0 XP</span>
+  <button class="ibtn" id="sndBtn" title="dźwięk">🔊</button>
+</div>
+
+<!-- START -->
+<section class="screen" id="sStart">
+  <h1>⏳ Wehikuł Czasu</h1>
+  <p class="sub">Misja: zostań Mistrzem Historii i pokonaj Pożeracza Dat!</p>
+  <div class="card">
+    <div style="font-weight:900;font-size:20px">Jak masz na imię, agencie?</div>
+    <input class="name" id="inName" maxlength="16" placeholder="Twoje imię">
+    <div style="font-weight:900;font-size:20px;margin-top:14px">Wybierz swojego bohatera:</div>
+    <div class="avatars" id="avatars"></div>
+    <button class="big-btn" id="goStart">🚀 Start misji!</button>
+  </div>
+</section>
+
+<!-- MAPA ŚWIATÓW -->
+<section class="screen" id="sWorld">
+  <div class="rank"><div>Ranga: <b id="rankName"></b></div><div class="xpbar"><i id="rankBar"></i></div><div class="small" id="rankNext"></div></div>
+  <div class="levels" id="levels"></div>
+  <p class="small center" style="margin-top:16px">Każdy świat kończy się, gdy odpowiesz dobrze na wszystko. Błędne pytania wracają na koniec. ⭐⭐⭐ = bez błędu.</p>
+</section>
+
+<!-- INTRO -->
+<section class="screen" id="sIntro">
+  <div class="card">
+    <div class="intro-emoji" id="inEmoji"></div>
+    <div class="intro-title" id="inTitle"></div>
+    <div class="intro-text" id="inText"></div>
+    <div class="dots" id="inDots"></div>
+    <button class="big-btn" id="inNext">Dalej ➜</button>
+    <button class="big-btn ghost" id="inBack" style="color:var(--mut);background:#f1eef9">⬅ Wróć do mapy</button>
+  </div>
+</section>
+
+<!-- GRA -->
+<section class="screen" id="sPlay">
+  <div id="bossHud" style="display:none" class="boss-box">
+    <div class="boss-face" id="bossFace">👾</div>
+    <div class="hp"><div style="font-weight:900">Pożeracz Dat</div><div class="bar"><i id="bossHp"></i></div></div>
+    <div class="hearts" id="hearts"></div>
+  </div>
+  <div class="hud">
+    <button class="ibtn" id="quit" title="mapa">🗺️</button>
+    <div class="prog"><i id="prog"></i></div>
+    <div class="combo" id="combo"></div>
+  </div>
+  <div class="card" id="qCard"></div>
+</section>
+
+<!-- WYNIK -->
+<section class="screen" id="sDone">
+  <div class="card center" id="doneCard"></div>
+</section>
+
+</div>
+<script>
+/* ===== narzędzia ===== */
+const $=id=>document.getElementById(id);
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function roman(n){const m=[[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']];let s='';for(const[v,r]of m)while(n>=v){s+=r;n-=v}return s}
+const century=y=>Math.floor((y-1)/100)+1;
+const KEY='wehikul-czasu-v2';
+let S=JSON.parse(localStorage.getItem(KEY)||'null')||{name:'',av:'',xp:0,stars:{},snd:true};
+const save=()=>localStorage.setItem(KEY,JSON.stringify(S));
+
+/* ===== dźwięk ===== */
+let AC=null;
+function tone(f,t,d,type='sine',v=.15){if(!S.snd)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,AC.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+t+d);o.connect(g);g.connect(AC.destination);o.start(AC.currentTime+t);o.stop(AC.currentTime+t+d)}catch(e){}}
+const sOk=()=>{tone(660,0,.12);tone(880,.1,.18)};
+const sBad=()=>{tone(200,0,.25,'square',.08)};
+const sWin=()=>{[523,659,784,1047].forEach((f,i)=>tone(f,i*.12,.25,'triangle'))};
+const sTap=()=>tone(500,0,.05,'sine',.06);
+
+/* ===== efekty ===== */
+function confetti(n=40){const c=['#ffd166','#ef476f','#06d6a0','#4cc9f0','#ff9f1c','#b388ff'];for(let i=0;i<n;i++){const e=document.createElement('div');e.className='confetti';e.style.left=Math.random()*100+'vw';e.style.background=pick(c);e.style.animationDelay=Math.random()*.4+'s';e.style.animationDuration=(1.2+Math.random())+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),2800)}}
+function floatXp(txt,el){const r=el.getBoundingClientRect();const f=document.createElement('div');f.className='floatxp';f.textContent=txt;f.style.left=(r.left+r.width/2-30)+'px';f.style.top=(r.top)+'px';document.body.appendChild(f);setTimeout(()=>f.remove(),1000)}
+
+/* ===== rangi ===== */
+const RANKS=[[0,'🐣 Kadet Czasu'],[150,'🧭 Odkrywca'],[400,'⛏️ Archeolog'],[800,'📜 Kronikarz'],[1300,'🛡️ Strażnik Dziejów'],[2000,'👑 Mistrz Historii']];
+
+/* ===== dane: zdarzenia ===== */
+const EV=[
+ {y:-3500,t:'ludzie wynajdują pismo',ok:true},{y:-776,t:'pierwsze igrzyska olimpijskie'},{y:-753,t:'założenie Rzymu'},
+ {y:476,t:'upadek cesarstwa zachodniorzymskiego'},{y:966,t:'chrzest Polski'},{y:1410,t:'bitwa pod Grunwaldem'},
+ {y:1492,t:'Kolumb dopływa do Ameryki'},{y:1791,t:'Konstytucja 3 Maja'},{y:1797,t:'powstaje hymn Polski'},
+ {y:1918,t:'Polska odzyskuje niepodległość'},{y:1944,t:'Powstanie Warszawskie'},{y:2004,t:'Polska w Unii Europejskiej'}
+];
+const yTxt=y=>y<0?`${-y} r. p.n.e.`:`${y} r.`;
+const evTxt=e=>`${e.t} (${e.ok?'ok. ':''}${yTxt(e.y)})`;
+
+/* ===== generatory zadań ===== */
+function mc(story,q,opts,ans,why,big){return{type:'mc',story,q,opts,ans,why,big}}
+function wiekTask(){
+  const t=Math.random();let y,bc=false;
+  if(t<.25)y=R(1,20)*100;else if(t<.35)y=R(1,99);else if(t<.55){y=R(101,999);bc=Math.random()<.6}else y=pick([966,1410,1492,1791,1918,1944,2026,R(1001,2026)]);
+  const c=century(y);const sfx=bc?' p.n.e.':'';const s=Math.floor(y/100);
+  const set=new Set([c]);[c-1,c+1,c+2].forEach(v=>{if(v>=1&&set.size<3)set.add(v)});
+  const why=y<100?`Lata 1-100 to <b>I wiek</b>.`:y%100===0?`Rok kończy się na <b>00</b>, więc bierzesz pierwsze cyfry: <b>${s}</b> = <b>${roman(c)} w.${sfx}</b>`:`Setki to <b>${s}</b>, dodajesz 1: ${s} + 1 = <b>${c}</b>, czyli <b>${roman(c)} w.${sfx}</b>`;
+  return mc(pick(['Wehikuł ląduje...','Gdzie jesteśmy?','Portal się otwiera...']),'Który to wiek?',[...set].map(v=>roman(v)+' w.'+sfx),0,why,`${y} r.${sfx}`);
+}
+function zakresTask(){const c=R(2,21);const a=`${(c-1)*100+1}-${c*100}`;
+  return mc('Granice wieku',`Jakie lata należą do ${roman(c)} wieku?`,[a,`${(c-1)*100}-${c*100-1}`,`${c*100+1}-${(c+1)*100}`],0,`Wiek zaczyna się od roku z <b>01</b> na końcu i kończy na roku z <b>00</b>: ${roman(c)} w. = <b>${a}</b>`)}
+function polowaTask(){const c=R(11,20);const y=(c-1)*100+R(1,99);const first=y%100<=50;
+  return mc('Połowa wieku',`Rok ${y} to...`,[`${first?'I':'II'} połowa ${roman(c)} w.`,`${first?'II':'I'} połowa ${roman(c)} w.`,`${first?'I':'II'} połowa ${roman(c+1)} w.`],0,`${roman(c)} w. to lata ${(c-1)*100+1}-${c*100}. <b>I połowa</b> = ${(c-1)*100+1}-${(c-1)*100+50}, <b>II połowa</b> = ${(c-1)*100+51}-${c*100}.`)}
+function lataTask(){
+  const k=R(0,2);let a,b,ans,how,q,wrong;
+  if(k===0){const p=shuffle(EV.filter(e=>e.y>0)).slice(0,2).sort((x,y)=>x.y-y.y);a=p[0];b=p[1];ans=b.y-a.y;wrong=[ans+100,b.y+a.y>3000?ans-10:b.y+a.y];how=`Oba lata <b>n.e.</b>, więc <b>odejmujesz</b>: ${b.y} - ${a.y} = <b>${ans}</b>`;q=`Ile lat minęło od: ${a.t} (${a.y}) do: ${b.t} (${b.y})?`}
+  else if(k===1){const x=R(3,9)*100+pick([0,0,50]),z=R(1,x/100-1)*100;ans=x-z;wrong=[x+z,ans+100];how=`Oba lata <b>p.n.e.</b>, więc <b>odejmujesz</b>: ${x} - ${z} = <b>${ans}</b>`;q=`Ile lat minęło od ${x} r. p.n.e. do ${z} r. p.n.e.?`}
+  else{const x=pick([753,776,500,300,200,100,50]),z=pick([476,966,100,200,300,1000]);ans=x+z;wrong=[Math.abs(x-z)||ans+50,ans+100];how=`Jeden rok <b>p.n.e.</b>, drugi <b>n.e.</b>, więc <b>dodajesz</b>: ${x} + ${z} = <b>${ans}</b>`;q=`Ile lat minęło od ${x} r. p.n.e. do ${z} r. n.e.?`}
+  const set=new Set([ans]);wrong.forEach(w=>{if(w>0)set.add(w)});if(set.size<3)set.add(ans+10);
+  return mc('Kalkulator wehikułu',q,[...set].slice(0,3).map(v=>v+' lat'),0,how);
+}
+function romanBuild(){const n=pick([R(1,12),R(13,21),R(14,21),R(22,39)]);return{type:'build',n,why:`${n} = <b>${roman(n)}</b>. Pamiętaj: mniejsza przed większą = odejmujesz (IV = 4, IX = 9), mniejsza za większą = dodajesz (VI = 6).`}}
+function romanRead(){const n=R(4,40);const r=roman(n);const set=new Set([n]);[n+2,n-2,n+10,n-1].forEach(v=>{if(v>0&&set.size<3)set.add(v)});
+  return mc('Kod do sejfu',`Sejf pokazuje kod. Jaka to liczba?`,[...set].map(String),0,`${r}: ${r.split('').join(' + ').replace(/I \+ V/g,'(V - I)').replace(/I \+ X/g,'(X - I)').replace(/X \+ L/g,'(L - X)')} = <b>${n}</b>`,r)}
+function orderTask(){const p=shuffle(EV).slice(0,R(3,4));const sorted=p.slice().sort((a,b)=>a.y-b.y);
+  return{type:'order',q:'Ułóż od najdawniejszego do najnowszego!',items:p.map(evTxt),answer:sorted.map(evTxt),why:'Lata <b>p.n.e.</b> są zawsze najdawniej (im większa liczba p.n.e., tym dawniej). Potem lata n.e. od najmniejszej liczby.'}}
+function epokiTask(){const e=['prehistoria','starożytność','średniowiecze','nowożytność','współczesność'];return{type:'order',q:'Ułóż epoki od najdawniejszej!',items:shuffle(e),answer:e,why:'Prehistoria (przed pismem) ➜ starożytność (do 476 r.) ➜ średniowiecze (476-1492) ➜ nowożytność ➜ współczesność.'}}
+function earlierTask(){let a=pick(EV),b=pick(EV);while(a===b)b=pick(EV);const e=a.y<b.y?a:b;return mc('Co było pierwsze?','Co wydarzyło się wcześniej?',[evTxt(e),evTxt(e===a?b:a)],0,'Lata p.n.e. są przed latami n.e. Przy n.e. mniejsza liczba = wcześniej.')}
+const SOURCES=[['📜','kronika','pisane'],['✉️','list pradziadka','pisane'],['📰','stara gazeta','pisane'],['📄','dokument królewski','pisane'],['🪙','stara moneta','materialne'],['⚔️','miecz rycerza','materialne'],['🏰','zamek','materialne'],['🏺','gliniany dzbanek','materialne'],['🖼️','obraz króla','ikonograficzne'],['📷','stare zdjęcie','ikonograficzne'],['🦬','malowidło w jaskini','ikonograficzne'],['👵','opowieść babci','ustne'],['🧓','wspomnienia dziadka (opowiadane)','ustne'],['🐉','legenda o smoku (opowiadana)','ustne']];
+const BINS=[['pisane','📜','#7b2cbf'],['materialne','🪙','#e76f51'],['ikonograficzne','🖼️','#2a9d8f'],['ustne','🗣️','#1d4ed8']];
+const BINWHY={pisane:'Ma <b>napisany tekst</b>, więc to źródło <b>pisane</b>.',materialne:'To <b>rzecz</b>, którą można dotknąć, więc źródło <b>materialne</b>.',ikonograficzne:'To <b>obraz</b>, zdjęcie albo rysunek, więc źródło <b>ikonograficzne</b>.',ustne:'Ktoś to <b>opowiada słowami</b>, więc źródło <b>ustne</b>.'};
+function sortTask(s){return{type:'sort',item:s,why:BINWHY[s[2]]}}
+function compassTask(){const dirs={N:[0,-1,'północ'],S:[0,1,'południe'],E:[1,0,'wschód'],W:[-1,0,'zachód']};
+  for(;;){const sx=R(0,4),sy=R(0,4);const d1=pick(Object.keys(dirs));let d2=pick(Object.keys(dirs));while(d2===d1||dirs[d2][0]===-dirs[d1][0]&&dirs[d2][1]===-dirs[d1][1])d2=pick(Object.keys(dirs));const n1=R(1,3),n2=R(1,2);
+    const tx=sx+dirs[d1][0]*n1+dirs[d2][0]*n2,ty=sy+dirs[d1][1]*n1+dirs[d2][1]*n2;
+    const mx=sx+dirs[d1][0]*n1,my=sy+dirs[d1][1]*n1;
+    if(tx<0||tx>4||ty<0||ty>4||mx<0||mx>4||my<0||my>4)continue;
+    return{type:'compass',sx,sy,tx,ty,steps:n1+n2,q:`Idź <b>${n1} ${n1===1?'pole':'pola'} na ${dirs[d1][2]}</b>, potem <b>${n2} ${n2===1?'pole':'pola'} na ${dirs[d2][2]}</b>.`,sol:d1.repeat(n1)+d2.repeat(n2),why:'Na mapie: <b>N</b> = północ (góra), <b>S</b> = południe (dół), <b>E</b> = wschód (prawo), <b>W</b> = zachód (lewo).'}}}
+function flagTask(){return{type:'flag',why:'Flaga Polski: <b>biały</b> pas <b>na górze</b>, <b>czerwony na dole</b>.'}}
+function godloTask(){return{type:'godlo',why:'Godło Polski: <b>biały orzeł</b> ze <b>złotą koroną</b> na <b>czerwonym</b> tle.'}}
+const M=(q,opts,why,story='')=>()=>mc(story,q,opts,0,why);
+
+/* ===== banki pytań ===== */
+const BANK={
+ os:[M('Od czego liczymy lata naszej ery?',['od narodzin Jezusa Chrystusa','od chrztu Polski','od wynalezienia pisma'],'Początek <b>naszej ery</b> to narodziny Chrystusa.'),
+     M('Co znaczy skrót p.n.e.?',['przed naszą erą','po naszej erze','pierwszy rok naszej ery'],'<b>p.n.e.</b> = przed naszą erą.'),
+     M('Na osi czasu to, co było dawniej, jest...',['po lewej stronie','po prawej stronie','na samej górze'],'Oś czasu idzie od <b>lewej</b> (dawniej) do <b>prawej</b> (później).'),
+     M('Czy był rok zero?',['nie, po 1 r. p.n.e. jest od razu 1 r. n.e.','tak, między p.n.e. i n.e.'],'<b>Nie było roku zero.</b>'),
+     M('Ile lat ma dekada?',['10','100','1000'],'Dekada = <b>10 lat</b>.'),
+     M('Ile lat ma wiek (stulecie)?',['100','10','1000'],'Wiek = <b>100 lat</b>.'),
+     M('Ile lat ma tysiąclecie?',['1000','100','10'],'Tysiąclecie = <b>1000 lat</b>.'),
+     M('Kiedy skończyła się starożytność?',['w 476 r. (upadek cesarstwa zachodniorzymskiego)','w 966 r. (chrzest Polski)','w 1492 r.'],'Starożytność kończy się w <b>476 r.</b>'),
+     M('Co zaczęło średniowiecze, a co je zakończyło?',['zaczęło: 476 r., zakończyło: 1492 r.','zaczęło: 966 r., zakończyło: 1918 r.'],'Średniowiecze: <b>476-1492</b> (do odkrycia Ameryki przez Kolumba).')],
+ zrodla:[M('Jak nazywa się nauka o przeszłości ludzi?',['historia','geografia','biologia'],'<b>Historia</b> bada przeszłość, a uczony to <b>historyk</b>.'),
+     M('Kto szuka śladów przeszłości, kopiąc w ziemi?',['archeolog','astronauta','kronikarz'],'<b>Archeolog</b> prowadzi <b>wykopaliska</b>.'),
+     M('Gdzie przechowuje się dawne dokumenty?',['w archiwum','w muzeum','na boisku'],'<b>Archiwum</b> = dokumenty. <b>Muzeum</b> = przedmioty.'),
+     M('Gdzie zobaczysz stare miecze i monety?',['w muzeum','w archiwum','w sklepie'],'<b>Muzeum</b> pokazuje dawne przedmioty.'),
+     M('Film z dawnych lat to źródło...',['audiowizualne','ustne','materialne'],'Film ma <b>obraz i dźwięk</b>: źródło <b>audiowizualne</b>.'),
+     M('Co to są źródła niepisane?',['wszystkie źródła bez tekstu: rzeczy, obrazy, opowieści','tylko książki','tylko listy'],'Źródła dzielimy na <b>pisane</b> i <b>niepisane</b> (wszystko bez tekstu).')],
+ rodzina:[M('Przodkowie to...',['rodzice, dziadkowie, pradziadkowie','dzieci i wnuki','koledzy z klasy'],'<b>Przodkowie</b> = ci, od których pochodzimy.','Drzewo rodu'),
+     M('Potomkowie to...',['dzieci, wnuki, prawnuki','dziadkowie','sąsiedzi'],'<b>Potomkowie</b> = ci, którzy od nas pochodzą.','Drzewo rodu'),
+     M('Rysunek, który pokazuje przodków i krewnych, to...',['drzewo genealogiczne','oś czasu','mapa historyczna'],'To <b>drzewo genealogiczne</b>. Nauka o pochodzeniu rodzin to <b>genealogia</b>.','Drzewo rodu'),
+     M('Około ile lat dzieli jedno pokolenie od drugiego?',['25-30 lat','5 lat','100 lat'],'<b>Pokolenie</b> to około 25-30 lat.','Drzewo rodu'),
+     M('Stare zdjęcie dziadków, medal pradziadka, list z wojska to...',['pamiątki rodzinne','śmieci','legendy'],'To <b>pamiątki rodzinne</b>. One też są źródłami historycznymi!','Drzewo rodu')],
+ polska:[M('Jak nazywa się hymn Polski?',['Mazurek Dąbrowskiego','Rota','Bogurodzica'],'Hymn to <b>„Mazurek Dąbrowskiego”</b>: „Jeszcze Polska nie zginęła...”.'),
+     M('Kto napisał słowa hymnu?',['Józef Wybicki','Jan Henryk Dąbrowski','Adam Mickiewicz'],'Słowa napisał <b>Józef Wybicki</b> w <b>1797 r.</b>'),
+     M('Gdzie powstał hymn?',['we Włoszech','w Krakowie','w Paryżu'],'We <b>Włoszech</b>, dla <b>Legionów Polskich</b> generała Dąbrowskiego.'),
+     M('Kiedy jest Narodowe Święto Niepodległości?',['11 listopada','3 maja','1 stycznia'],'<b>11 listopada 1918 r.</b> Polska odzyskała niepodległość.'),
+     M('Co świętujemy 3 maja?',['Konstytucję 3 Maja z 1791 r.','odzyskanie niepodległości','Dzień Dziecka'],'<b>3 maja</b> = Święto Konstytucji 3 Maja (<b>1791 r.</b>).'),
+     M('Kiedy jest Dzień Flagi?',['2 maja','11 listopada','24 grudnia'],'Dzień Flagi to <b>2 maja</b>.'),
+     M('Co robisz, gdy grają hymn?',['stoję prosto i w ciszy','siedzę i jem','tańczę'],'Hymnu słuchamy <b>na stojąco, w ciszy</b>.'),
+     M('Jaka jest pełna nazwa Polski?',['Rzeczpospolita Polska','Królestwo Polskie','Republika Polandia'],'<b>Rzeczpospolita Polska</b>, stolica: <b>Warszawa</b>.'),
+     M('Jak nazywa się Polaków mieszkających za granicą?',['Polonia','mniejszość narodowa','turyści'],'Polacy za granicą to <b>Polonia</b>.'),
+     M('Ludzie innych narodów, którzy mieszkają w Polsce, to...',['mniejszości narodowe','Polonia','kosmici'],'To <b>mniejszości narodowe</b> (np. Ukraińcy, Niemcy, Litwini). Ormianie też mieszkają w Polsce od wieków.'),
+     M('Naród to ludzie, których łączy...',['wspólna historia, język i tradycje','ten sam kolor butów','ta sama szkoła'],'<b>Naród</b> łączy historia, język, kultura i tradycje.')],
+ mala:[M('Mała ojczyzna to...',['miejsce, gdzie mieszkasz i dorastasz','cała Europa','tylko Kraków'],'<b>Mała ojczyzna</b> = Twoja miejscowość, dzielnica, region.'),
+     M('Sposób mówienia typowy dla regionu to...',['gwara','herb','legenda'],'<b>Gwara</b> to mowa regionu.'),
+     M('W jakim regionie leży Warszawa?',['na Mazowszu','na Śląsku','na Pomorzu'],'Warszawa leży na <b>Mazowszu</b>.'),
+     M('Nad jaką rzeką leży Warszawa?',['nad Wisłą','nad Odrą','nad Nilem'],'Warszawa leży nad <b>Wisłą</b>.'),
+     M('Co jest w herbie Warszawy?',['Syrenka z mieczem i tarczą','smok','niedźwiedź'],'Herb Warszawy to <b>Syrenka</b>. Legenda mówi o <b>Warsie i Sawie</b>.'),
+     M('W którym roku wybuchło Powstanie Warszawskie?',['1944','1918','1791'],'Powstanie wybuchło <b>1 sierpnia 1944 r.</b> Miasto zniszczono, potem je odbudowano.'),
+     M('Który zabytek jest w Warszawie?',['Zamek Królewski','Wawel','Malbork'],'W Warszawie: <b>Zamek Królewski</b>, <b>Stare Miasto</b>, <b>Kolumna Zygmunta</b>.'),
+     M('Jak najlepiej poznać historię swojej okolicy?',['pytać starszych, oglądać zabytki i tablice, iść do muzeum','tylko grać w gry','nie da się'],'Pytaj <b>starszych</b>, oglądaj <b>zabytki, pomniki, tablice</b>, idź do <b>muzeum</b> i <b>archiwum</b>, sprawdzaj <b>nazwy ulic</b>.'),
+     M('Która z tych nazw to kraina historyczna Polski?',['Wielkopolska','Bawaria','Toskania'],'Krainy Polski: <b>Mazowsze, Wielkopolska, Małopolska, Śląsk, Pomorze, Warmia, Mazury, Podlasie, Kujawy</b>.')],
+ mapa:[M('Co objaśnia znaki i kolory na mapie?',['legenda','skala','róża wiatrów'],'<b>Legenda</b> mówi, co znaczą znaki. Czytaj ją zawsze najpierw!'),
+     M('Co pokazuje róża wiatrów?',['kierunki świata','ile km ma teren','kto narysował mapę'],'<b>Róża wiatrów</b> = kierunki: N, S, E, W.'),
+     M('Co mówi skala?',['ile razy teren pomniejszono','jaki jest tytuł','jaka jest pogoda'],'<b>Skala</b>: np. 1 cm na mapie = 10 km w terenie.'),
+     M('Skala: 1 cm = 10 km. Na mapie jest 3 cm. Ile to w terenie?',['30 km','3 km','13 km'],'3 × 10 km = <b>30 km</b>.'),
+     M('Mapa historyczna pokazuje...',['jak było w przeszłości','jaka będzie jutro pogoda','rozkład jazdy'],'<b>Mapa historyczna</b>: dawne granice, państwa, bitwy, wyprawy.'),
+     M('Z czego dowiesz się, jaki czas pokazuje mapa historyczna?',['z tytułu mapy','z koloru kartki','ze skali'],'<b>Tytuł</b> mówi, co i z jakiego czasu pokazuje mapa, np. „Polska w X wieku”.'),
+     M('Książka z wieloma mapami to...',['atlas','kronika','słownik'],'<b>Atlas</b> = zbiór map.'),
+     M('Co oznacza N na róży wiatrów?',['północ','wschód','zachód'],'<b>N</b> = północ, u góry mapy.'),
+     M('Co oznacza E na róży wiatrów?',['wschód','zachód','południe'],'<b>E</b> = wschód, po prawej.'),
+     M('Co oznacza W na róży wiatrów?',['zachód','wschód','północ'],'<b>W</b> = zachód, po lewej.'),
+     M('Kierunek między północą a wschodem to...',['północny wschód (NE)','południowy zachód (SW)','południe (S)'],'Między N i E jest <b>NE</b>, północny wschód.')],
+ jaskinia:[M('Jak nazywamy czasy, zanim ludzie wynaleźli pismo?',['prehistoria (pradzieje)','średniowiecze','nowożytność'],'<b>Prehistoria</b> = czasy przed pismem. Wiemy o nich z <b>wykopalisk</b>.'),
+     M('Na jakim kontynencie pojawili się pierwsi ludzie?',['w Afryce','w Europie','w Australii'],'Pierwsi ludzie pojawili się w <b>Afryce</b>.'),
+     M('Skąd pierwsi ludzie brali jedzenie?',['polowali, łowili ryby i zbierali owoce','kupowali w sklepie','hodowali kury w bloku'],'<b>Łowiectwo, rybołówstwo i zbieractwo</b>.'),
+     M('Koczowniczy tryb życia to...',['wędrowanie z miejsca na miejsce','mieszkanie w jednej wiosce','jazda autobusem'],'<b>Koczownicy</b> wędrowali za zwierzętami i jedzeniem.'),
+     M('Z czego robiono pierwsze narzędzia?',['z kamienia, najczęściej z krzemienia','z żelaza','z plastiku'],'Dlatego to <b>epoka kamienia</b>.'),
+     M('Do czego ludziom był potrzebny ogień?',['ciepło, światło, pieczenie, ochrona przed zwierzętami','do ładowania telefonu','do niczego'],'<b>Ogień</b> dawał ciepło, światło, pieczone mięso i ochronę.'),
+     M('Co malowali pierwsi ludzie na ścianach jaskiń?',['zwierzęta, na które polowali','samochody','zamki'],'To <b>malowidła naskalne</b>, np. Lascaux (Francja), Altamira (Hiszpania).'),
+     M('Co się stało, gdy ludzie zaczęli uprawiać rośliny i hodować zwierzęta?',['zaczęli żyć osiadle, w wioskach','przestali jeść','polecieli w kosmos'],'Rolnictwo = <b>osiadły tryb życia</b>, domy, wioski.'),
+     M('Co wynaleźli ludzie, którzy żyli osiadle?',['garncarstwo (naczynia z gliny) i tkactwo','komputer','samolot'],'<b>Garncarstwo</b> i <b>tkactwo</b>. Potem przyszła <b>epoka brązu</b> i <b>epoka żelaza</b>.')]
+};
+const fromBank=k=>BANK[k].map(f=>f());
+
+/* ===== światy ===== */
+const LEVELS=[
+ {id:'wiek',ic:'⏳',nm:'Portal Czasu',ds:'Który to wiek?',col:'linear-gradient(135deg,#f72585,#7209b7)',
+  intro:[['⏳','Wiek = 100 lat','Wiek to <b>100 lat</b>. Wieki piszemy <b>cyframi rzymskimi</b>: XV w., XXI w. Teraz jest <b>XXI wiek</b>.'],
+         ['🔑','Sztuczka nr 1','Rok kończy się na <b>00</b>? Weź <b>pierwsze cyfry</b>.<div class="rule">1900 ➜ 19 ➜ <b>XIX w.</b><br>2000 ➜ 20 ➜ <b>XX w.</b></div>'],
+         ['➕','Sztuczka nr 2','Każdy inny rok: weź <b>setki</b> i <b>dodaj 1</b>.<div class="rule">1410 ➜ 14 + 1 ➜ <b>XV w.</b><br>966 ➜ 9 + 1 ➜ <b>X w.</b><br>2026 ➜ 20 + 1 ➜ <b>XXI w.</b></div>Rok mniejszy niż 100? To <b>I wiek</b>.'],
+         ['⬅️','Przed naszą erą','Dla lat <b>p.n.e.</b> robisz to samo:<div class="rule">753 p.n.e. ➜ 7 + 1 ➜ <b>VIII w. p.n.e.</b></div>']],
+  make:()=>[...Array(7)].map(wiekTask).concat([zakresTask(),zakresTask(),polowaTask(),polowaTask()])},
+ {id:'lata',ic:'🧮',nm:'Kalkulator Wehikułu',ds:'Ile lat minęło?',col:'linear-gradient(135deg,#4361ee,#3a0ca3)',
+  intro:[['🧮','Trzy sytuacje','Żeby policzyć, ile lat minęło, sprawdź, czy lata są <b>p.n.e.</b> czy <b>n.e.</b>'],
+         ['➖','Oba n.e.','<b>Odejmujesz</b>:<div class="rule">od 966 do 2026 ➜ 2026 - 966 = <b>1060 lat</b></div>'],
+         ['➖','Oba p.n.e.','<b>Odejmujesz</b> (większa minus mniejsza):<div class="rule">od 700 p.n.e. do 200 p.n.e. ➜ 700 - 200 = <b>500 lat</b></div>'],
+         ['➕','Jeden p.n.e., drugi n.e.','<b>Dodajesz</b>:<div class="rule">od 300 p.n.e. do 200 n.e. ➜ 300 + 200 = <b>500 lat</b></div>Bo trzeba przejść przez narodziny Chrystusa!']],
+  make:()=>[...Array(10)].map(lataTask)},
+ {id:'rzym',ic:'🏛️',nm:'Rzymski Sejf',ds:'Cyfry rzymskie',col:'linear-gradient(135deg,#f77f00,#d62828)',
+  intro:[['🏛️','Cyfry Rzymian','<div class="rule" style="font-family:Georgia,serif;font-size:24px;text-align:center">I = 1 &nbsp; V = 5 &nbsp; X = 10<br>L = 50 &nbsp; C = 100</div>'],
+         ['➕','Mniejsza za większą','Mniejsza cyfra <b>za</b> większą = <b>dodajesz</b>:<div class="rule">VI = 5 + 1 = <b>6</b><br>XV = 10 + 5 = <b>15</b></div>'],
+         ['➖','Mniejsza przed większą','Mniejsza cyfra <b>przed</b> większą = <b>odejmujesz</b>:<div class="rule">IV = 5 - 1 = <b>4</b><br>IX = 10 - 1 = <b>9</b><br>XIX = 10 + 9 = <b>19</b></div>Tej samej cyfry najwyżej <b>3 razy</b>: III, ale 4 to IV.']],
+  make:()=>[...Array(5)].map(romanBuild).concat([...Array(5)].map(romanRead))},
+ {id:'os',ic:'📏',nm:'Oś Czasu',ds:'Co było pierwsze?',col:'linear-gradient(135deg,#06d6a0,#118ab2)',
+  intro:[['📏','Oś czasu','Liczymy lata od <b>narodzin Jezusa Chrystusa</b>. To początek <b>naszej ery (n.e.)</b>. Wcześniej było <b>przed naszą erą (p.n.e.)</b>.'],
+         ['⬅️','Do tyłu!','Przed naszą erą liczymy <b>do tyłu</b>: 500 p.n.e. było <b>dawniej</b> niż 100 p.n.e. Roku zero <b>nie było</b>.'],
+         ['🗿','Epoki','<b>prehistoria</b> (przed pismem) ➜ <b>starożytność</b> (do 476 r.) ➜ <b>średniowiecze</b> (476-1492) ➜ <b>nowożytność</b> ➜ <b>współczesność</b>'],
+         ['📦','Miary czasu','<div class="rule">dekada = 10 lat<br>wiek = 100 lat<br>tysiąclecie = 1000 lat</div>']],
+  make:()=>[orderTask(),orderTask(),epokiTask(),earlierTask(),earlierTask()].concat(shuffle(fromBank('os')).slice(0,6))},
+ {id:'zrodla',ic:'🔍',nm:'Detektyw Źródeł',ds:'Źródła i rodzina',col:'linear-gradient(135deg,#2a9d8f,#264653)',
+  intro:[['🔍','Źródła historyczne','Wszystko, co zostało po dawnych ludziach, to <b>źródło historyczne</b>. Bada je <b>historyk</b>, a w ziemi szuka <b>archeolog</b>.'],
+         ['🗂️','4 rodzaje','📜 <b>pisane</b>: kronika, list, gazeta<br>🪙 <b>materialne</b>: moneta, miecz, zamek<br>🖼️ <b>ikonograficzne</b>: obraz, zdjęcie<br>🗣️ <b>ustne</b>: opowieść babci, legenda<br>🎬 <b>audiowizualne</b>: film'],
+         ['🏛️','Gdzie szukać?','<b>Muzeum</b> = przedmioty<br><b>Archiwum</b> = dokumenty<br><b>Biblioteka</b> = książki'],
+         ['🌳','Twoja rodzina','<b>Przodkowie</b>: rodzice, dziadkowie, pradziadkowie.<br><b>Potomkowie</b>: dzieci, wnuki.<br><b>Drzewo genealogiczne</b> pokazuje całą rodzinę. Pokolenie = ok. 25-30 lat.']],
+  make:()=>shuffle(SOURCES).slice(0,7).map(sortTask).concat(shuffle(fromBank('zrodla')).slice(0,3),shuffle(fromBank('rodzina')).slice(0,3))},
+ {id:'polska',ic:'🦅',nm:'Agent Polska',ds:'Symbole i święta',col:'linear-gradient(135deg,#e63946,#a4161a)',
+  intro:[['🦅','Godło','<b>Biały orzeł</b> ze <b>złotą koroną</b> na <b>czerwonym</b> tle.'],
+         ['🏳️','Flaga','<b>Biały</b> pas <b>na górze</b>, <b>czerwony</b> na dole. Dzień Flagi: <b>2 maja</b>.'],
+         ['🎺','Hymn','<b>„Mazurek Dąbrowskiego”</b>. Słowa: <b>Józef Wybicki</b>, <b>1797 r.</b>, we <b>Włoszech</b>, dla Legionów gen. <b>Dąbrowskiego</b>. Słuchamy na stojąco.'],
+         ['🎉','Święta','<div class="rule"><b>3 maja</b>: Konstytucja 3 Maja (1791)<br><b>11 listopada</b>: Święto Niepodległości (1918)<br><b>2 maja</b>: Dzień Flagi</div>Polacy za granicą = <b>Polonia</b>.']],
+  make:()=>[flagTask(),godloTask()].concat(shuffle(fromBank('polska')).slice(0,9))},
+ {id:'mala',ic:'🧜',nm:'Moja Warszawa',ds:'Mała ojczyzna',col:'linear-gradient(135deg,#ff7b00,#ffb700)',
+  intro:[['🏡','Mała ojczyzna','Miejsce, gdzie <b>mieszkasz i dorastasz</b>: miasto, dzielnica, region. Region ma swoje tradycje, potrawy i czasem <b>gwarę</b>.'],
+         ['🧜','Warszawa','Leży na <b>Mazowszu</b>, nad <b>Wisłą</b>. Herb: <b>Syrenka</b>. Zabytki: <b>Zamek Królewski</b>, <b>Stare Miasto</b>, Kolumna Zygmunta.<br><b>1944</b>: Powstanie Warszawskie.'],
+         ['🕵️','Badaj okolicę!','Pytaj <b>starszych</b>, szukaj <b>pomników i tablic</b>, idź do <b>muzeum</b>, sprawdź, skąd są <b>nazwy ulic</b>.']],
+  make:()=>shuffle(fromBank('mala')).slice(0,9)},
+ {id:'mapa',ic:'🧭',nm:'Mapa Skarbów',ds:'Legenda, skala, kierunki',col:'linear-gradient(135deg,#00b4d8,#0077b6)',
+  intro:[['🗺️','Mapa','<b>Mapa</b> to pomniejszony obraz terenu. <b>Mapa historyczna</b> pokazuje, jak było <b>dawniej</b>.'],
+         ['🔑','Części mapy','<b>Tytuł</b>: co i z jakiego czasu<br><b>Legenda</b>: co znaczą znaki<br><b>Skala</b>: ile razy pomniejszono<br><b>Róża wiatrów</b>: kierunki'],
+         ['🧭','Kierunki','<div class="rule" style="text-align:center;font-size:22px">⬆️ <b>N</b> północ<br>⬅️ <b>W</b> zachód &nbsp; <b>E</b> wschód ➡️<br>⬇️ <b>S</b> południe</div>']],
+  make:()=>[compassTask(),compassTask(),compassTask(),compassTask()].concat(shuffle(fromBank('mapa')).slice(0,7))},
+ {id:'jaskinia',ic:'🔥',nm:'Jaskinia',ds:'Pierwsi ludzie',col:'linear-gradient(135deg,#8d5524,#4a2c0f)',
+  intro:[['🦣','Prehistoria','Czasy <b>przed pismem</b>. Pierwsi ludzie pojawili się w <b>Afryce</b>.'],
+         ['🏹','Jak żyli?','<b>Polowali, łowili ryby, zbierali</b> owoce. Byli <b>koczownikami</b>. Narzędzia z <b>krzemienia</b> (epoka kamienia). Opanowali <b>ogień</b>. Malowali zwierzęta w jaskiniach.'],
+         ['🌾','Wielka zmiana','Zaczęli <b>uprawiać rośliny</b> i <b>hodować zwierzęta</b>. Zamieszkali w <b>wioskach</b> (osiadły tryb życia). Wynaleźli <b>garncarstwo</b> i <b>tkactwo</b>.']],
+  make:()=>shuffle(fromBank('jaskinia'))},
+ {id:'boss',ic:'👾',nm:'BOSS: Pożeracz Dat',ds:'Sprawdzian próbny. 15 trafień, 5 serc.',col:'',boss:true,
+  intro:[['👾','Pożeracz Dat atakuje!','Zjada daty z podręczników! Każda dobra odpowiedź to cios. <b>15 ciosów</b> i wygrywasz. Masz <b>5 serc</b>. Dasz radę!']],
+  make:()=>shuffle([wiekTask(),wiekTask(),wiekTask(),lataTask(),lataTask(),lataTask(),romanBuild(),romanRead(),orderTask(),epokiTask(),zakresTask(),polowaTask(),sortTask(pick(SOURCES)),sortTask(pick(SOURCES)),compassTask(),flagTask(),godloTask()].concat(...['os','zrodla','rodzina','polska','polska','mala','mapa','mapa','jaskinia'].map(k=>pick(BANK[k])()))).slice(0,22)}
+];
+
+/* ===== ekrany ===== */
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));$('topbar').style.display=id==='sStart'?'none':'flex';window.scrollTo(0,0);updTop()}
+function updTop(){$('tAv').textContent=S.av;$('tName').textContent=S.name;$('tXp').textContent='⭐ '+S.xp+' XP';$('sndBtn').textContent=S.snd?'🔊':'🔇'}
+$('sndBtn').onclick=()=>{S.snd=!S.snd;save();updTop()};
+
+// start
+const AVS=['🦖','🚀','🛡️','🐉','🦁','🤖','🥷','🧙'];
+$('avatars').innerHTML=AVS.map(a=>`<button data-a="${a}">${a}</button>`).join('');
+$('avatars').onclick=e=>{const b=e.target.closest('button');if(!b)return;sTap();S.av=b.dataset.a;[...$('avatars').children].forEach(x=>x.classList.toggle('sel',x===b))};
+$('goStart').onclick=()=>{S.name=$('inName').value.trim()||'Agent';S.av=S.av||'🦖';save();sWin();confetti();world()};
+
+function world(){
+  let r=RANKS[0],nx=null;RANKS.forEach((x,i)=>{if(S.xp>=x[0]){r=x;nx=RANKS[i+1]}});
+  $('rankName').textContent=r[1];
+  $('rankBar').style.width=nx?Math.min(100,(S.xp-r[0])/(nx[0]-r[0])*100)+'%':'100%';
+  $('rankNext').textContent=nx?`Jeszcze ${nx[0]-S.xp} XP do rangi ${nx[1]}`:'Najwyższa ranga!';
+  $('levels').innerHTML='';
+  LEVELS.forEach((L,i)=>{
+    const unlocked=location.hash==='#odblokuj'||i===0||S.stars[LEVELS[i-1].id]!=null||S.stars[L.id]!=null;
+    const st=S.stars[L.id];
+    const b=document.createElement('button');b.className='lvl'+(L.boss?' boss':'')+(unlocked?'':' locked');
+    if(!L.boss)b.style.background=L.col;
+    b.innerHTML=`<span class="ic">${L.ic}</span><span class="nm">${L.nm}</span><span class="ds">${L.ds}</span><span class="st">${st==null?'☆☆☆':'⭐'.repeat(st)+'☆'.repeat(3-st)}</span>`;
+    b.onclick=()=>{if(!unlocked){sBad();b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),400);return}sTap();intro(L)};
+    $('levels').appendChild(b);
+  });
+  show('sWorld');
+}
+
+// intro
+let IL,II;
+function intro(L){IL=L;II=0;drawIntro();show('sIntro')}
+function drawIntro(){const c=IL.intro[II];$('inEmoji').textContent=c[0];$('inTitle').textContent=c[1];$('inText').innerHTML=c[2];
+  $('inDots').innerHTML=IL.intro.map((_,i)=>`<i class="${i===II?'on':''}"></i>`).join('');
+  $('inNext').textContent=II<IL.intro.length-1?'Dalej ➜':(IL.boss?'⚔️ Walcz!':'🎮 Graj!');}
+$('inNext').onclick=()=>{sTap();if(II<IL.intro.length-1){II++;drawIntro()}else play(IL)};
+$('inBack').onclick=()=>world();
+
+/* ===== gra ===== */
+let G;
+function play(L){
+  const tasks=L.make();
+  G={L,queue:tasks,total:L.boss?15:tasks.length,done:0,mist:0,combo:0,xp:0,hp:15,hearts:5};
+  $('bossHud').style.display=L.boss?'flex':'none';
+  show('sPlay');next();
+}
+function updHud(){
+  $('prog').style.width=(G.done/G.total*100)+'%';
+  $('combo').textContent=G.combo>=2?'🔥x'+G.combo:'';
+  if(G.L.boss){$('bossHp').style.width=(G.hp/15*100)+'%';$('hearts').textContent='❤️'.repeat(G.hearts)+'🖤'.repeat(5-G.hearts)}
+}
+function next(){
+  updHud();
+  if(G.L.boss&&(G.hp<=0||G.hearts<=0))return finish();
+  if(!G.L.boss&&G.queue.length===0)return finish();
+  if(G.L.boss&&G.queue.length===0)G.queue=G.L.make();
+  G.cur=G.queue.shift();render(G.cur);
+}
+function answered(ok,el){
+  if(ok){G.done++;G.combo++;const gain=10+(G.combo>=3?5:0);G.xp+=gain;S.xp+=gain;save();updTop();sOk();floatXp('+'+gain,el||$('qCard'));if(G.combo%5===0)confetti(25);
+    if(G.L.boss){G.hp--;$('bossFace').classList.remove('hit');void $('bossFace').offsetWidth;$('bossFace').classList.add('hit')}}
+  else{G.mist++;G.combo=0;sBad();$('qCard').classList.remove('shake');void $('qCard').offsetWidth;$('qCard').classList.add('shake');
+    if(G.L.boss)G.hearts--;else G.queue.push(clone(G.cur));}
+  updHud();
+}
+function clone(t){return t.type==='mc'?Object.assign({},t):t.type==='compass'?compassTask():t.type==='order'?Object.assign({},t,{items:shuffle(t.items)}):Object.assign({},t)}
+const PRAISE=['Super!','Ekstra!','Brawo!','Mistrz!','Tak jest!','Rewelacja!','Genialnie!'];
+function feedback(ok,why){const f=document.createElement('div');f.className='fb '+(ok?'ok':'no');
+  f.innerHTML=ok?`<b>✅ ${pick(PRAISE)}</b><br>${why}`:`<b>💡 Prawie! Zapamiętaj:</b><br>${why}${G.L.boss?'':'<br><span class="small">To pytanie wróci na koniec.</span>'}`;
+  const b=document.createElement('button');b.className='big-btn'+(ok?' green':'');b.textContent=ok?'Dalej ➜':'Rozumiem ➜';b.onclick=()=>{sTap();next()};
+  $('qCard').appendChild(f);$('qCard').appendChild(b);b.scrollIntoView({behavior:'smooth',block:'nearest'})}
+
+function render(t){
+  const c=$('qCard');c.innerHTML='';delete c.dataset.d;delete c.dataset.answer;
+  if(t.type==='mc'){
+    c.innerHTML=`<div class="q-story">${t.story||G.L.nm}</div><div class="q-text">${t.q}</div>${t.big?`<div class="q-big">${t.big}</div>`:''}<div class="opts"></div>`;
+    const o=c.querySelector('.opts');const order=shuffle(t.opts.map((_,i)=>i));
+    order.forEach(i=>{const b=document.createElement('button');b.className='opt';b.textContent=t.opts[i];if(i===t.ans)b.dataset.c='1';
+      b.onclick=()=>{if(o.dataset.d)return;o.dataset.d=1;const ok=i===t.ans;b.classList.add(ok?'good':'wrong');if(!ok)o.querySelector('[data-c]').classList.add('good');answered(ok,b);feedback(ok,t.why)};o.appendChild(b)});
+  }
+  else if(t.type==='build'){
+    let cur='';
+    c.innerHTML=`<div class="q-story">🔐 Rzymski sejf</div><div class="q-text">Wpisz kod: liczbę <span style="color:#7b2cbf;font-size:30px">${t.n}</span> cyframi rzymskimi</div><div class="screenbox" id="rs"></div><div class="keys"></div><div class="legend-r"><span>I = 1</span><span>V = 5</span><span>X = 10</span><span>L = 50</span></div><button class="big-btn" id="rcheck">🔓 Otwórz sejf</button>`;
+    const k=c.querySelector('.keys');['I','V','X','L'].forEach(L=>{const b=document.createElement('button');b.className='key';b.textContent=L;b.onclick=()=>{if(cur.length<8){cur+=L;sTap();$('rs').textContent=cur}};k.appendChild(b)});
+    const d=document.createElement('button');d.className='key del';d.textContent='⌫ cofnij';d.style.gridColumn='span 4';d.onclick=()=>{cur=cur.slice(0,-1);$('rs').textContent=cur};k.appendChild(d);
+    $('rcheck').onclick=()=>{if(!cur)return;$('rcheck').remove();k.querySelectorAll('button').forEach(b=>b.disabled=true);const ok=cur===roman(t.n);$('rs').style.color=ok?'#7CFC9A':'#ff6b81';answered(ok,$('rs'));feedback(ok,ok?`${t.n} = <b>${roman(t.n)}</b>. Sejf otwarty! 💰`:`Wpisałeś ${cur}. ${t.why}`)};
+    c.dataset.answer=roman(t.n);
+  }
+  else if(t.type==='order'){
+    const placed=[];
+    c.innerHTML=`<div class="q-story">📏 Oś czasu</div><div class="q-text">${t.q}</div><div class="small" style="color:var(--mut)">Klikaj po kolei. Kliknij wpisane, żeby cofnąć.</div><div class="slots"></div><div class="chips"></div>`;
+    const sl=c.querySelector('.slots'),ch=c.querySelector('.chips');
+    const draw=()=>{sl.innerHTML=t.items.map((_,i)=>`<div class="slot ${placed[i]!=null?'filled':''}" data-i="${i}"><span class="n">${i+1}</span>${placed[i]!=null?t.items[placed[i]]:(i===0?'najdawniej':i===t.items.length-1?'najnowsze':'')}</div>`).join('');
+      [...ch.children].forEach((b,i)=>b.classList.toggle('used',placed.includes(i)))};
+    t.items.forEach((it,i)=>{const b=document.createElement('button');b.className='chip';b.textContent=it;b.dataset.i=i;b.onclick=()=>{if(c.dataset.d||placed.includes(i))return;sTap();placed.push(i);draw();
+      if(placed.length===t.items.length){c.dataset.d=1;const got=placed.map(p=>t.items[p]);const ok=got.join('|')===t.answer.join('|');answered(ok,sl);
+        feedback(ok,(ok?'':'Dobra kolejność:<br>'+t.answer.map((a,j)=>`${j+1}. ${a}`).join('<br>')+'<br><br>')+t.why)}};ch.appendChild(b)});
+    sl.onclick=e=>{const s=e.target.closest('.slot.filled');if(!s||c.dataset.d)return;placed.splice(+s.dataset.i);draw()};
+    draw();c.dataset.answer=JSON.stringify(t.answer);
+  }
+  else if(t.type==='sort'){
+    const [e,nm,ans]=t.item;
+    c.innerHTML=`<div class="q-story">🔍 Detektyw źródeł</div><div class="q-text">Jakie to źródło?</div><div class="item-card"><span class="e">${e}</span>${nm}</div><div class="bins"></div>`;
+    const bi=c.querySelector('.bins');
+    BINS.forEach(([n,ic,col])=>{const b=document.createElement('button');b.className='bin';b.style.background=col;b.innerHTML=`<span class="e">${ic}</span>${n}`;if(n===ans)b.dataset.c='1';
+      b.onclick=()=>{if(bi.dataset.d)return;bi.dataset.d=1;const ok=n===ans;b.style.outline='5px solid '+(ok?'#2ec27e':'#ff4d6d');if(!ok)bi.querySelector('[data-c]').style.outline='5px solid #2ec27e';answered(ok,b);feedback(ok,t.why)};bi.appendChild(b)});
+  }
+  else if(t.type==='compass'){
+    let x=t.sx,y=t.sy,moves=0;
+    c.innerHTML=`<div class="q-story">🧭 Mapa skarbów</div><div class="q-text" style="font-size:20px">Doprowadź odkrywcę do skarbu! ${t.q}</div><div class="grid"></div><div class="pad"></div>`;
+    const g=c.querySelector('.grid');
+    const draw=()=>{g.innerHTML='';for(let j=0;j<5;j++)for(let i=0;i<5;i++){const d=document.createElement('div');d.className='cell';d.textContent=(i===x&&j===y)?(S.av||'🧭'):(i===t.tx&&j===t.ty?'💎':((i*7+j*3)%11===0?'🌲':''));g.appendChild(d)}};
+    const p=c.querySelector('.pad');
+    [['','c'],['N',''],['','c'],['W',''],['🧭','c'],['E',''],['','c'],['S',''],['','c']].forEach(([L,cl])=>{const b=document.createElement('button');b.textContent=L;if(cl)b.className=cl;
+      if(!cl)b.onclick=()=>{if(c.dataset.d)return;sTap();const dd={N:[0,-1],S:[0,1],E:[1,0],W:[-1,0]}[L];x=Math.max(0,Math.min(4,x+dd[0]));y=Math.max(0,Math.min(4,y+dd[1]));moves++;draw();
+        if(moves===t.steps){c.dataset.d=1;const ok=x===t.tx&&y===t.ty;answered(ok,g);feedback(ok,ok?'Skarb znaleziony! 💎 '+t.why:t.why)}};
+      p.appendChild(b)});
+    draw();c.dataset.answer=t.sol;
+  }
+  else if(t.type==='flag'){
+    const cols=['','#ffffff','#dc143c','#1d4ed8','#16a34a'];const st=[0,0];
+    c.innerHTML=`<div class="q-story">🏳️ Agent Polska</div><div class="q-text">Pokoloruj flagę Polski! Klikaj w pasy, żeby zmienić kolor.</div><div class="flag"><div data-k="0">klik</div><div data-k="1">klik</div></div><button class="big-btn" id="fcheck">✅ Sprawdź</button>`;
+    c.querySelectorAll('.flag div').forEach(d=>d.onclick=()=>{if(c.dataset.d)return;sTap();const k=+d.dataset.k;st[k]=st[k]%4+1;d.style.background=cols[st[k]];d.textContent=''});
+    $('fcheck').onclick=()=>{if(!st[0]||!st[1])return;$('fcheck').remove();c.dataset.d=1;const ok=st[0]===1&&st[1]===2;answered(ok,c.querySelector('.flag'));feedback(ok,t.why)};
+    c.dataset.answer='flag';
+  }
+  else if(t.type==='godlo'){
+    const opts=[['#dc143c','white',true,true],['#dc143c','white',false,false],['#1d4ed8','white',true,false],['#f4c430','black',true,false]];
+    c.innerHTML=`<div class="q-story">🦅 Agent Polska</div><div class="q-text">Które to godło Polski?</div><div class="shields"></div>`;
+    const sh=c.querySelector('.shields');
+    shuffle(opts).forEach(([bg,col,crown,ok])=>{const b=document.createElement('button');b.className='shield';if(ok)b.dataset.c='1';
+      b.innerHTML=`<div class="s" style="background:${bg}">${crown?'<span class="crown">👑</span>':''}<span class="eagle ${col}">🦅</span></div>`;
+      b.onclick=()=>{if(sh.dataset.d)return;sh.dataset.d=1;b.style.borderColor=ok?'#2ec27e':'#ff4d6d';if(!ok)sh.querySelector('[data-c]').style.borderColor='#2ec27e';answered(ok,b);feedback(ok,t.why)};sh.appendChild(b)});
+  }
+}
+$('quit').onclick=()=>{if(confirm('Wrócić do mapy? Postęp w tym świecie zniknie.'))world()};
+
+function finish(){
+  const L=G.L;let html;
+  if(L.boss){
+    const win=G.hp<=0;
+    if(win){S.stars[L.id]=Math.max(S.stars[L.id]||0,G.hearts>=4?3:G.hearts>=2?2:1);S.xp+=100;save();sWin();confetti(120);setTimeout(()=>confetti(80),700);
+      html=`<div class="cert"><div style="font-size:60px">🏆</div><h2>DYPLOM</h2><p style="font-size:20px">Agent <b>${S.name}</b> ${S.av}<br>pokonał Pożeracza Dat<br>i zostaje</p><h2>Mistrzem Historii!</h2><div class="result-stars">${'⭐'.repeat(S.stars[L.id])}</div><p>Pomyłki: ${G.mist} &nbsp;|&nbsp; +100 XP bonus</p></div>`;}
+    else{sBad();html=`<div style="font-size:70px">💥</div><h2>Pożeracz Dat wygrał tym razem!</h2><p>Zadałeś mu ${15-G.hp} z 15 ciosów. Powtórz światy, w których się myliłeś, i wróć silniejszy!</p>`;}
+  }else{
+    const st=G.mist===0?3:G.mist<=2?2:1;const prev=S.stars[L.id];S.stars[L.id]=Math.max(prev||0,st);S.xp+=20;save();sWin();confetti(st===3?120:60);
+    html=`<div style="font-size:64px">${L.ic}</div><h2>${L.nm}: zaliczone!</h2><div class="result-stars">${[0,1,2].map(i=>`<span style="animation-delay:${i*.25}s">${i<st?'⭐':'☆'}</span>`).join('')}</div><p style="font-size:20px">Pomyłki: <b>${G.mist}</b> &nbsp; Zdobyte: <b>+${G.xp+20} XP</b></p>${st<3?'<p>Zagraj jeszcze raz, żeby zdobyć ⭐⭐⭐!</p>':'<p>Perfekcyjnie! 🔥</p>'}`;
+  }
+  updTop();
+  html+=`<button class="big-btn green" id="dMap">🗺️ Mapa światów</button><button class="big-btn" id="dAgain">🔁 Jeszcze raz</button>`;
+  $('doneCard').innerHTML=html;show('sDone');
+  $('dMap').onclick=()=>world();$('dAgain').onclick=()=>intro(L);
+}
+
+// start
+if(S.name){world()}else{show('sStart')}
+</script>
+</body>
+</html>
